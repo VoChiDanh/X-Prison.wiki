@@ -1,4 +1,5 @@
 ```yaml
+use-unbreakable-permission: false
 messages:
   no_pickaxe_found: "&cYou do not have any diamond pickaxe!"
   enchant_max_level: "&e&l(!) &eYou have already maxed out this enchantment"
