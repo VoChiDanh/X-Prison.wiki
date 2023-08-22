@@ -1,6 +1,4 @@
-```yaml
-use-unbreakable-permission: false
-messages:
+```yamlmessages:
   no_pickaxe_found: "&cYou do not have any diamond pickaxe!"
   enchant_max_level: "&e&l(!) &eYou have already maxed out this enchantment"
   enchant_max_level_exceed: "&e&l(!) &eThis transaction would exceed the max level for this enchant."
@@ -22,7 +20,7 @@ messages:
   block_booster_off: "&e&lENCHANT &8» &fBlock Booster &7has &cDeactivated&7."
   explosive_disabled: "&e&l(!) &7You've &c&lDISABLED &7explosive."
   explosive_enabled: "&e&l(!) &7You've &a&lENABLED &7explosive."
-  value_no_permission: "&e&lVALUE &8» &7No Permission, Unlock at &fstore.ultraprison.net&7."
+  value_no_permission: "&e&lVALUE &8» &7No Permission, Unlock at &fstore.xprison.net&7."
   value_no_pickaxe: "&e&lVALUE &8» &7You must hold an pickaxe in your hand."
   value_value: "&e&lVALUE &8» &f%player%'s &7Pickaxe Value: &f%tokens% Tokens&7."
   value_cooldown: "&e&lVALUE &8» &7Please wait &f%time% Seconds&7 before using this command again."
@@ -34,6 +32,8 @@ messages:
   pickaxe_level_required: "&e&lENCHANT &8» &cYou need to have at least &ePickaxe Level %pickaxe_level%&c in order to enchant this!"
 # Should we keep UPC Enchanted pickaxes in players inventory when they die?
 keep-pickaxes-on-death: true
+# Should use unbreakable permission to handle unbreakable pickaxes?
+use-unbreakable-permission: false
 # Action to open Enchanting menu while holding pickaxe. For multiple, separate them with ',' (LEFT_CLICK_BLOCK,RIGHT_CLICK_BLOCK,LEFT_CLICK_AIR,RIGHT_CLICK_AIR,PHYSICAL)
 open-enchant-menu-action: "RIGHT_CLICK_AIR,RIGHT_CLICK_BLOCK"
 # Enchant Menu Settings
@@ -297,6 +297,12 @@ enchants:
     Count-Blocks-Broken: true
     Explosion-Type: CUBE
     Sounds: true
+    Use-Events: false
+    Sound:
+      Enable: true
+      Sound: ENTITY_TNT_PRIMED
+      Volume: 1
+      Pitch: 1
     Refund:
       Enabled: true
       InGuiSlot: 35
@@ -315,6 +321,12 @@ enchants:
     Description:
       - '&7&o(( Ability to break full layer of your mine while mining))'
     Count-Blocks-Broken: true
+    Use-Events: false
+    Sound:
+      Enable: true
+      Sound: ENTITY_TNT_PRIMED
+      Volume: 1
+      Pitch: 1
     Refund:
       Enabled: true
       InGuiSlot: 36
@@ -547,7 +559,13 @@ enchants:
     Pickaxe-Level-Required: 1
     Remove-Blocks: true
     Count-Blocks-Broken: true
+    Use-Events: false
     Message: "&e&lENCHANT &8» &7You got &2&l$&a%money% &7from &c&lNuke &7activation."
+    Sound:
+      Enable: true
+      Sound: ENTITY_TNT_PRIMED
+      Volume: 1
+      Pitch: 1
     Refund:
       Enabled: true
       InGuiSlot: 47
@@ -591,10 +609,16 @@ enchants:
 # Format of every pickaxe that has UPC Enchants on it
 # %Enchant-X% represents the name + level of specific enchant (X = id)
 Pickaxe:
+  # NUMBER = All levels as numbers
+  # ROMAN = All levels as roman numbers
+  # FIXED = First 10 levels as roman,
+  level-format: NUMBER
+  excluded-format: "&7[&c-&7] &8%Enchant% %Level%"
   lore:
     - '&8&m------------------------'
-    - '&E&lBLOCKS MINED: &f%Blocks%/%Blocks_Required%'
-    - '&E&lPICKAXE LEVEL: &f%PickaxeLevel% &7[%PickaxeProgress%&7]'
+    - '&e&lBLOCKS MINED: &f%Blocks%/%Blocks_Required%'
+    - '&e&lPICKAXE LEVEL: &f%PickaxeLevel% &7[%PickaxeProgress%&7]'
+    - '&e&lDURABILITY: &f%Durability%'
     - '&8&m------------------------'
     - '%Enchant-1%'
     - '%Enchant-2%'
